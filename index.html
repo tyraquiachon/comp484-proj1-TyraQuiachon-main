@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BTS - Beyond The Scene</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- nav -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="members.html">Members</a></li>
+        <li><a href="discography.html">Discography</a></li>
+        <li><a href="about.html">About ARMY</a></li>
+      </ul>
+    </nav>
+
+    <main>
+
+      <!-- hero -->
+      <section class="hero">
+        <h1>BTS</h1>
+        <p class="korean">방탄소년단</p>
+        <p class="tagline">Beyond The Scene</p>
+      </section>
+
+      <!-- intro bts -->
+      <section class="intro">
+        <h2>WHO is BTS</h2>
+        <p>
+          BTS is a seven member boy group from South Korea under the company Big Hit Entertainment. 
+          Since their debut in 2013, they are known around the world for their authentic storytelling, genre defying music, and deep messages of self-love. 
+          Over the years, they have become one of the most influential artists in the world transcending language and culture.
+        </p>
+      </section>
+
+      <!-- gallery -->
+      <section class="gallery-section">
+        <h2>Gallery</h2>
+        <div class="carousel">
+          <button class="carousel-btn prev" onclick="moveCarousel(-1)">&#8592;</button>
+          <div class="carousel-track-wrapper">
+            <div class="carousel-track" id="carouselTrack">
+              <div class="carousel-slide">
+                <img src="images/hero-bg.jpg" alt="BTS Group 1" />
+              </div>
+              <div class="carousel-slide">
+                <img src="images/group2.jpg" alt="BTS Group 2" />
+              </div>
+              <div class="carousel-slide">
+                <img src="images/group3.jpg" alt="BTS Group 3" />
+              </div>
+              <div class="carousel-slide">
+                <img src="images/group4.jpg" alt="BTS Group 4" />
+              </div>
+              <div class="carousel-slide">
+                <img src="images/group5.jpg" alt="BTS Group 5" />
+              </div>
+            </div>
+          </div>
+          <button class="carousel-btn next" onclick="moveCarousel(1)">&#8594;</button>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </section>
+
+      <!-- impact & legacy -->
+      <section class="impact-section">
+        <h2>Impact & Legacy</h2>
+        <p>
+        Since their debut back in 2013, BTS has broken countless records and barriers both in Korea and in the U.S.
+        They became the first Korean act to top the Billboard Hot 100 and the first to perform at the Grammy Awards.
+         Their message of self-love, mental health awareness, and authenticity has resonated with millions
+         of young people around the world, transcending language and cultural barriers.
+
+        </p>
+        <p>
+          BTS helped paved the way for many new artists from Korea on the global stage.
+          Over the course of their career, they have contributed billions to the South Korean economy 
+          and inspired the new generation of artists and fans alike. They have even received recognition through 
+          awards like the Presidential Commendation and through speaking at UNICEF for their "Love Myself" Campaign back in 2018.
+          Their impact on can be seen through pop culture, fashion, and music to this day and their overall impact is undeiable.
+        </p>
+      </section>
+
+      <!-- countdown -->
+      <section class="countdown-section">
+        <h2>New Album Dropping In</h2>
+        <div id="countdown">
+          <div class="unit">
+            <span id="days">00</span>
+            <p>Days</p>
+          </div>
+          <div class="unit">
+            <span id="hours">00</span>
+            <p>Hours</p>
+          </div>
+          <div class="unit">
+            <span id="minutes">00</span>
+            <p>Minutes</p>
+          </div>
+          <div class="unit">
+            <span id="seconds">00</span>
+            <p>Seconds</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- foot -->
+    <footer>
+      <p>&copy; 2026 BTS Fan Site || COMP 484 Project 1</p>
+    </footer>
+
+    <script>
+      // countdown
+      const releaseDate = new Date("2026-03-19T11:00:00");
+
+      function updateCountdown() {
+        const now = new Date();
+        const diff = releaseDate - now;
+
+        if (diff <= 0) {
+          document.getElementById("countdown").innerHTML = "<p>ARIRANG NOW!!</p>";
+          return;
+        }
+
+        const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent    = String(days).padStart(2, "0");
+        document.getElementById("hours").textContent   = String(hours).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      let currentSlide = 0;
+      const track = document.getElementById("carouselTrack");
+      const slides = document.querySelectorAll(".carousel-slide");
+      const dotsContainer = document.getElementById("carouselDots");
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.classList.add("dot");
+        if (i === 0) dot.classList.add("active");
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+      });
+
+      function updateDots() {
+        document.querySelectorAll(".dot").forEach((dot, i) => {
+          dot.classList.toggle("active", i === currentSlide);
+        });
+      }
+
+      function goToSlide(index) {
+        currentSlide = index;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        updateDots();
+      }
+
+      function moveCarousel(direction) {
+        currentSlide = (currentSlide + direction + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        updateDots();
+      }
+    </script>
+
+  </body>
+</html>
